@@ -216,8 +216,17 @@
   <data name="Loops_Option_Duration" xml:space="preserve">
     <value>Duration</value>
   </data>
-  <data name="Loops_Option_Enable" xml:space="preserve">
-    <value>Enable</value>
+  <data name="Loops_Option_Pattern" xml:space="preserve">
+    <value>Pattern</value>
+  </data>
+  <data name="Loops_Option_Pattern_Multiple" xml:space="preserve">
+    <value>Specified times</value>
+  </data>
+  <data name="Loops_Option_Pattern_Once" xml:space="preserve">
+    <value>Only once</value>
+  </data>
+  <data name="Loops_Option_Pattern_Unlimited" xml:space="preserve">
+    <value>Unlimited</value>
   </data>
   <data name="Loops_StopAfterCurrent_Description" xml:space="preserve">
     <value>Stops the macro after the current iteration is complete</value>

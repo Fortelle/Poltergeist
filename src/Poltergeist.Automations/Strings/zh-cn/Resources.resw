@@ -216,8 +216,17 @@
   <data name="Loops_Option_Duration" xml:space="preserve">
     <value>持续时间</value>
   </data>
-  <data name="Loops_Option_Enable" xml:space="preserve">
-    <value>启用</value>
+  <data name="Loops_Option_Pattern" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Loops_Option_Pattern_Multiple" xml:space="preserve">
+    <value>指定次数</value>
+  </data>
+  <data name="Loops_Option_Pattern_Once" xml:space="preserve">
+    <value>仅一次</value>
+  </data>
+  <data name="Loops_Option_Pattern_Unlimited" xml:space="preserve">
+    <value>无限</value>
   </data>
   <data name="Loops_StopAfterCurrent_Description" xml:space="preserve">
     <value>在当前循环结束后停止宏</value>

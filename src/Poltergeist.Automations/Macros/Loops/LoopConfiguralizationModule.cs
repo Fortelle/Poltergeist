@@ -25,9 +25,11 @@ public class LoopConfiguralizationModule : MacroModule
             Update = (total, next) => total + next,
         });
 
-        macro.OptionDefinitions.Add(new OptionDefinition<LoopPattern>(PatternDefinition.Key, LoopPattern.Once)
+        macro.OptionDefinitions.Add(new EnumOption<LoopPattern>(PatternDefinition.Key, LoopPattern.Once)
         {
+            DisplayLabel = LocalizationUtil.Localize("Loops_Option_Pattern"),
             Category = LocalizationUtil.Localize("Loops_Category"),
+            GetText = x => LocalizationUtil.Localize($"Loops_Option_Pattern_{x}"),
         });
 
         macro.OptionDefinitions.Add(new OptionDefinition<int>(CountDefinition.Key, 1)
