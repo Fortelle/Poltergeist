@@ -7,7 +7,7 @@ namespace Poltergeist.Automations.Macros;
 
 public interface IMacroExecution : IMacroBase
 {
-    List<MacroModule> Modules { get; }
+    IReadOnlyList<MacroModule> InstalledModules { get; }
 
     void OnProcessorCreated(IMacroProcessorInformation processor);
     bool CanExecute([MaybeNullWhen(true)] out string invalidationMessage);

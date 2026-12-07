@@ -39,6 +39,9 @@ public abstract class MacroBase : IMacroBase, IMacroInformation, IMacroExecution
     public List<ConfigVariation> ConfigVariations { get; } = new();
     public List<ProcessorIntervention> Interventions { get; } = new();
 
+    private List<MacroModule> InstalledModules { get; } = new();
+    IReadOnlyList<MacroModule> IMacroExecution.InstalledModules => InstalledModules;
+
     private bool _requiresAdmin;
     public bool RequiresAdmin { get => _requiresAdmin; set => _requiresAdmin |= value; }
     public bool PreventsSystemSleep { get; set; }
@@ -108,12 +111,7 @@ public abstract class MacroBase : IMacroBase, IMacroInformation, IMacroExecution
         {
             OnInitializing();
 
-            LoadModuleDependencies();
-
-            foreach (var module in Modules)
-            {
-                module.OnMacroInitialized(this);
-            }
+            InstallModules();
         }
         catch (Exception ex)
         {
@@ -127,17 +125,33 @@ public abstract class MacroBase : IMacroBase, IMacroInformation, IMacroExecution
         IsInitialized = true;
     }
 
-    private void LoadModuleDependencies()
+    private void InstallModules()
     {
-        var dependentModuleTypes = new List<Type>([
-            GetType(),
-                .. Modules.Select(x => x.GetType())
-            ]);
-
+        var enabledModuleTypes = new HashSet<Type>();
+        var disabledModuleTypes = new HashSet<Type>();
         var tempTypes = new HashSet<Type>([
             GetType(),
-            .. Modules.Select(x => x.GetType())
         ]);
+
+        void InstallModule(MacroModule module, Type moduleType)
+        {
+            if (module.CanInstall(this))
+            {
+                InstalledModules.Add(module);
+                module.OnMacroInitialized(this);
+                enabledModuleTypes.Add(moduleType);
+                tempTypes.Add(moduleType);
+            }
+            else
+            {
+                disabledModuleTypes.Add(moduleType);
+            }
+        }
+
+        foreach (var module in Modules)
+        {
+            InstallModule(module, module.GetType());
+        }
 
         while (tempTypes.Count > 0)
         {
@@ -147,28 +161,22 @@ public abstract class MacroBase : IMacroBase, IMacroInformation, IMacroExecution
                 foreach (var dependencyAttribute in dependencyAttributes)
                 {
                     var moduleType = dependencyAttribute.GetType().GetGenericArguments()[0];
-                    if (!dependentModuleTypes.Contains(moduleType))
+
+                    if (enabledModuleTypes.Contains(moduleType))
                     {
-                        dependentModuleTypes.Add(moduleType);
-                        tempTypes.Add(moduleType);
+                        continue;
                     }
+
+                    if (disabledModuleTypes.Contains(moduleType))
+                    {
+                        continue;
+                    }
+
+                    var module = (MacroModule)Activator.CreateInstance(moduleType)!;
+                    InstallModule(module, moduleType);
                 }
                 tempTypes.Remove(type);
             }
-        }
-
-        dependentModuleTypes.Remove(GetType());
-        foreach (var module in Modules)
-        {
-            dependentModuleTypes.Remove(module.GetType());
-        }
-
-        foreach (var moduleType in dependentModuleTypes)
-        {
-            var module = (MacroModule)Activator.CreateInstance(moduleType)!;
-            Modules.Add(module);
-
-            OnModuleInstalled(module);
         }
     }
 

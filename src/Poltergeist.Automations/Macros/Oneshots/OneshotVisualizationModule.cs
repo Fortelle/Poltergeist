@@ -7,7 +7,7 @@ namespace Poltergeist.Automations.Macros.Oneshots;
 
 public class OneshotVisualizationModule : MacroModule
 {
-    public override bool Validate(IMacroProcessorInformation processor)
+    public override bool CanActivate(IMacroProcessorInformation processor)
     {
         return processor.SessionStorage.GetValueOrDefault("oneshot_visualization_disabled", false) == false;
     }

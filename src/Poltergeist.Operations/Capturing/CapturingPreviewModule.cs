@@ -26,7 +26,7 @@ public class CapturingPreviewModule : MacroModule
         macro.OptionDefinitions.Add(PreviewCaptureOption);
     }
 
-    public override bool Validate(IMacroProcessorInformation processor)
+    public override bool CanActivate(IMacroProcessorInformation processor)
     {
         return processor.Options.GetValueOrDefault(PreviewCaptureOption);
     }

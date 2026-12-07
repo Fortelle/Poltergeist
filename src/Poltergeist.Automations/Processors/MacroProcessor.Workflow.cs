@@ -75,7 +75,7 @@ public partial class MacroProcessor
     {
         Status = ProcessorStatus.Launching;
 
-        Modules.AddRange(Macro.Modules.Where(x => x.Validate(this)));
+        Modules.AddRange(Macro.InstalledModules.Where(x => x.CanActivate(this)));
 
         var serviceCollection = new ServiceCollection();
         RegisterServices(serviceCollection);

@@ -8,13 +8,18 @@ public abstract class MacroModule
 {
     public string Name => GetType().Name;
 
-    public virtual bool Validate(IMacroProcessorInformation processor)
+    public virtual bool CanInstall(IMacroInformation macro)
     {
         return true;
     }
 
     public virtual void OnMacroInitialized(IMacroInformation macro)
     {
+    }
+
+    public virtual bool CanActivate(IMacroProcessorInformation processor)
+    {
+        return true;
     }
 
     public virtual void RegisterServices(IServiceCollection services, RegisterServicesArguments arguments)
