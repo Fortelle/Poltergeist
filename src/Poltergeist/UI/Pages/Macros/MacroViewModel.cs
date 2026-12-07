@@ -44,6 +44,9 @@ public partial class MacroViewModel : ObservableRecipient
     public partial ProcessorHistoryEntry[]? History { get; set; }
 
     [ObservableProperty]
+    public partial MacroWorklogViewModel[]? Worklog { get; set; }
+
+    [ObservableProperty]
     public partial ImageSource? Thumbnail { get; set; }
 
     [ObservableProperty]
@@ -107,14 +110,16 @@ public partial class MacroViewModel : ObservableRecipient
         RefreshMetadata();
 
         RefreshData();
-
-        RefreshControls();
     }
     
     private void RefreshData()
     {
-        RefreshStatistics();
-        RefreshHistory();
+        App.TryEnqueue(() =>
+        {
+            RefreshStatistics();
+            RefreshHistory();
+            RefreshWorklog();
+        });
     }
 
     private void RefreshStatistics()
@@ -162,8 +167,17 @@ public partial class MacroViewModel : ObservableRecipient
         }
     }
 
-    private void RefreshControls()
+    private void RefreshWorklog()
     {
+        if (Instance.Worklog is null)
+        {
+            return;
+        }
+
+        Worklog = Instance.Worklog
+            .Select(x => new MacroWorklogViewModel(x))
+            .OrderByDescending(x => x.Timestamp)
+            .ToArray();
     }
 
     private void RefreshMetadata()
@@ -242,8 +256,6 @@ public partial class MacroViewModel : ObservableRecipient
             IsRunning = true;
 
             Duration = default;
-
-            RefreshControls();
         });
 
         SaveOptions(true);
@@ -273,6 +285,8 @@ public partial class MacroViewModel : ObservableRecipient
             });
 
             CleanUp();
+
+            RefreshData();
         }
     }
 
@@ -384,6 +398,11 @@ public partial class MacroViewModel : ObservableRecipient
         });
 
         CleanUp();
+
+        Task.Delay(1000).ContinueWith(_ =>
+        {
+            RefreshData();
+        });
     }
 
     private void Shutdown(ProcessorResult result, CompletionAction action)
@@ -480,10 +499,6 @@ public partial class MacroViewModel : ObservableRecipient
             }
 
             IsRunning = false;
-
-            RefreshData();
-
-            RefreshControls();
         });
 
         ReleaseProcessor();

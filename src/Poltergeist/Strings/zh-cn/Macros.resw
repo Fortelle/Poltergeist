@@ -148,7 +148,7 @@
     <value>持续时间</value>
   </data>
   <data name="HistoryPivotItem.Header" xml:space="preserve">
-    <value>历史记录</value>
+    <value>运行历史</value>
   </data>
   <data name="HistoryResultTextBlock.Text" xml:space="preserve">
     <value>结果</value>
@@ -284,5 +284,14 @@
   </data>
   <data name="MetadataLabel_template_classname" xml:space="preserve">
     <value>框架类名</value>
+  </data>
+  <data name="WorklogPivotItem.Header" xml:space="preserve">
+    <value>工作记录</value>
+  </data>
+  <data name="WorklogTimestampTextBlock.Text" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="WorklogDescriptionTextBlock.Text" xml:space="preserve">
+    <value>内容</value>
   </data>
 </root>

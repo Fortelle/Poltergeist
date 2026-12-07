@@ -49,7 +49,7 @@ public class UserOptionTests
             PrivateFolder = Path.Combine(App.Paths.DocumentDataFolder, "Tests", UserOptionTestMacro.Key),
         };
 
-        var path = Path.Combine(instance.PrivateFolder!, "UserOptions.json");
+        var path = Path.Combine(instance.PrivateFolder!, MacroInstance.OptionsFilename);
         if (File.Exists(path))
         {
             File.Delete(path);
@@ -76,7 +76,7 @@ public class UserOptionTests
             PrivateFolder = Path.Combine(App.Paths.DocumentDataFolder, "Tests", UserOptionTestMacro.Key),
         };
 
-        var path = Path.Combine(instance.PrivateFolder!, "UserOptions.json");
+        var path = Path.Combine(instance.PrivateFolder!, MacroInstance.OptionsFilename);
         var options = new Dictionary<string, object>()
         {
             { "test_key", "test_value" },

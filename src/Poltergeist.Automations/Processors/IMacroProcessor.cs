@@ -1,4 +1,5 @@
 ﻿using Poltergeist.Automations.Components.Interactions;
+using Poltergeist.Automations.Components.Worklogs;
 using Poltergeist.Automations.Components.Panels;
 
 namespace Poltergeist.Automations.Processors;
@@ -21,4 +22,5 @@ public interface IMacroProcessor : IMacroProcessorInformation, IDisposable
     event EventHandler<ProcessorCompletedEventArgs>? Completed;
     event EventHandler<PanelCreatedEventArgs>? PanelCreated;
     event EventHandler<InteractingEventArgs>? Interacting;
+    event EventHandler<WorklogAddedEventArgs>? WorklogAdded;
 }

@@ -103,6 +103,15 @@
                 </PivotItem>
 
                 <PivotItem
+                    x:Uid="/Poltergeist/Macros/WorklogPivotItem"
+                    >
+                    <local:WorklogListView
+                        DataContext="{x:Bind ViewModel.Worklog, Mode=OneWay}"
+                        >
+                    </local:WorklogListView>
+                </PivotItem>
+
+                <PivotItem
                     x:Uid="/Poltergeist/Macros/HistoryPivotItem"
                     >
                     <local:HistoryListView
@@ -120,7 +129,6 @@
                         >
                     </local:MetadataListView>
                 </PivotItem>
-
             </Pivot>
         </Grid>
 

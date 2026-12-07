@@ -1,5 +1,6 @@
 ﻿using Poltergeist.Automations.Components.Interactions;
 using Poltergeist.Automations.Components.Logging;
+using Poltergeist.Automations.Components.Worklogs;
 using Poltergeist.Automations.Components.Panels;
 
 namespace Poltergeist.Automations.Processors;
@@ -11,6 +12,7 @@ public sealed partial class MacroProcessor
     public event EventHandler<PanelCreatedEventArgs>? PanelCreated;
     public event EventHandler<InteractingEventArgs>? Interacting;
     public event EventHandler<LogWrittenEventArgs>? LogWritten;
+    public event EventHandler<WorklogAddedEventArgs>? WorklogAdded;
 
     private void RaiseEvent(ProcessorEvent type, EventArgs eventArgs)
     {
@@ -30,6 +32,9 @@ public sealed partial class MacroProcessor
                 break;
             case ProcessorEvent.LogWritten:
                 LogWritten?.Invoke(this, (LogWrittenEventArgs)eventArgs);
+                break;
+            case ProcessorEvent.WorklogAdded:
+                WorklogAdded?.Invoke(this, (WorklogAddedEventArgs)eventArgs);
                 break;
             default:
                 throw new NotSupportedException();

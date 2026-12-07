@@ -285,4 +285,13 @@
   <data name="MetadataLabel_template_classname" xml:space="preserve">
     <value>Template Class</value>
   </data>
+  <data name="WorklogPivotItem.Header" xml:space="preserve">
+    <value>Worklog</value>
+  </data>
+  <data name="WorklogTimestampTextBlock.Text" xml:space="preserve">
+    <value>Datetime</value>
+  </data>
+  <data name="WorklogDescriptionTextBlock.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
 </root>

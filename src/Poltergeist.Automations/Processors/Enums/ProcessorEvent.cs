@@ -7,4 +7,5 @@ public enum ProcessorEvent
     PanelCreated,
     Interacting,
     LogWritten,
+    WorklogAdded,
 }

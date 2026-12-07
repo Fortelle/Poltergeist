@@ -30,7 +30,7 @@ public class StatisticTests
 
         var macroManager = PoltergeistApplication.GetService<MacroManager>();
 
-        var filepath = Path.Combine(PoltergeistApplication.Paths.DocumentDataFolder, "Tests", macro.Key, "statistics.json");
+        var filepath = Path.Combine(PoltergeistApplication.Paths.DocumentDataFolder, "Tests", macro.Key, MacroInstance.StatisticsFilename);
         if (File.Exists(filepath))
         {
             File.Delete(filepath);

@@ -7,6 +7,7 @@ using Poltergeist.Automations.Components.Hooks;
 using Poltergeist.Automations.Components.Interactions;
 using Poltergeist.Automations.Components.Journals;
 using Poltergeist.Automations.Components.Logging;
+using Poltergeist.Automations.Components.Worklogs;
 using Poltergeist.Automations.Components.Panels;
 using Poltergeist.Automations.Components.Storages;
 using Poltergeist.Automations.Modules;
@@ -215,6 +216,7 @@ public partial class MacroProcessor
         services.AddSingleton<PanelService>();
         services.AddSingleton<DashboardService>();
         services.AddSingleton<JournalService>();
+        services.AddSingleton<WorklogService>();
         services.AddTransient<PanelModel>();
         services.AddTransient<TextInstrument>();
         services.AddTransient<ListInstrument>();

@@ -18,7 +18,8 @@
                 >
                 <Grid 
                     HorizontalAlignment="Stretch"
-                    Margin="0, 16"
+                    MinHeight="48"
+                    Padding="0, 8"
                     >
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="4*" />
@@ -34,7 +35,7 @@
                         Grid.Column="1"
                         Text="{Binding Value, Mode=OneTime}"
                         TextWrapping="Wrap"
-                        TextTrimming="CharacterEllipsis"
+                        VerticalAlignment="Center"
                         ToolTipService.ToolTip="{Binding Value, Mode=OneTime}"
                         />
                 </Grid>

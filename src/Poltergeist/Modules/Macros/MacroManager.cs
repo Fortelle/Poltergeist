@@ -2,6 +2,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.UI.Xaml.Controls;
 using Poltergeist.Automations.Components.Interactions;
+using Poltergeist.Automations.Components.Worklogs;
 using Poltergeist.Automations.Macros;
 using Poltergeist.Automations.Processors;
 using Poltergeist.Helpers;
@@ -220,6 +221,7 @@ public class MacroManager : ServiceBase
 
         processor.Launched += Processor_Launched;
         processor.Completed += Processor_Completed;
+        processor.WorklogAdded += Processor_WorklogAdded;
 
         Logger.Info($"Macro '{processor.Macro.Key}' started.");
 
@@ -284,6 +286,7 @@ public class MacroManager : ServiceBase
         }
         
         processor.Completed -= Processor_Completed;
+        processor.WorklogAdded -= Processor_WorklogAdded;
 
         InRunningProcessors.TryRemove(processor, out var instance);
         if (instance?.Template is null)
@@ -331,6 +334,25 @@ public class MacroManager : ServiceBase
         });
 
         Logger.Info($"Macro '{instance?.TemplateKey}' ended.");
+    }
+
+    private void Processor_WorklogAdded(object? sender, WorklogAddedEventArgs e)
+    {
+        if (sender is not IMacroProcessor processor)
+        {
+            throw new InvalidOperationException();
+        }
+
+        InRunningProcessors.TryGetValue(processor, out var instance);
+        if (instance?.Template is null)
+        {
+            throw new InvalidOperationException();
+        }
+
+        if (instance.Worklog is not null)
+        {
+            instance.Worklog.Add(e.Entry);
+        }
     }
 
     public void SendMessage(InteractionMessage message)
