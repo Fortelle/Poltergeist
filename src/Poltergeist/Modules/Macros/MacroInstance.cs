@@ -16,7 +16,7 @@ public class MacroInstance
     public static readonly IconInfo DefaultIcon = new UriIcon("ms-appx:///Poltergeist/Assets/macro_32px.png");
     public const string OptionsFilename = "useroptions.json";
     public const string StatisticsFilename = "statistics.json";
-    public const string ReportsFilename = "reports.json";
+    public const string ReportsFilename = "reports.jsonl";
     
     /// <summary>
     /// Gets the unique identifier for the instance.

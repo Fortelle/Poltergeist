@@ -11,7 +11,6 @@ public class ProcessorReportCollection : IEnumerable<ProcessorReport>
 {
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
-        WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         ReferenceHandler = ReferenceHandler.IgnoreCycles,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
@@ -30,58 +29,55 @@ public class ProcessorReportCollection : IEnumerable<ProcessorReport>
     {
         Filepath = filepath;
 
-        if (!File.Exists(Filepath))
+        if (!File.Exists(filepath))
         {
             return;
         }
 
-        try
+        var lines = File.ReadAllLines(filepath);
+        foreach (var line in lines)
         {
-            var text = File.ReadAllText(Filepath);
-            var array = JsonSerializer.Deserialize<Dictionary<string, JsonNode>[]>(text, SerializerOptions);
-            if (array is null)
+            if (string.IsNullOrEmpty(line))
+            {
+                continue;
+            }
+            var dict = JsonSerializer.Deserialize<Dictionary<string, JsonNode>>(line);
+            if (dict is null)
+            {
+                continue;
+            }
+            var report = new ProcessorReport();
+            foreach (var (key, jsonNode) in dict)
+            {
+                if (jsonNode is not null)
+                {
+                    report.Add(key, jsonNode);
+                }
+            }
+            Reports.Add(report);
+        }
+    }
+
+    public void Add(ProcessorReport report, bool withSave)
+    {
+        Reports.Add(report);
+
+        if (withSave)
+        {
+            if (string.IsNullOrEmpty(Filepath))
             {
                 return;
             }
-            foreach (var dict in array)
+
+            var text = JsonSerializer.Serialize(report, SerializerOptions);
+
+            var folder = Path.GetDirectoryName(Filepath);
+            if (folder is not null && !Directory.Exists(folder))
             {
-                var report = new ProcessorReport();
-                foreach (var (key, jsonNode) in dict)
-                {
-                    if (jsonNode is not null)
-                    {
-                        report.Add(key, jsonNode);
-                    }
-                }
-                Reports.Add(report);
+                Directory.CreateDirectory(folder);
             }
-
+            File.AppendAllLines(Filepath, [text]);
         }
-        catch
-        {
-        }
-    }
-
-    public void Save()
-    {
-        if (string.IsNullOrEmpty(Filepath))
-        {
-            return;
-        }
-
-        var text = JsonSerializer.Serialize(Reports, SerializerOptions);
-
-        var folder = Path.GetDirectoryName(Filepath);
-        if (folder is not null && !Directory.Exists(folder))
-        {
-            Directory.CreateDirectory(folder);
-        }
-        File.WriteAllText(Filepath, text);
-    }
-
-    public void Add(ProcessorReport report)
-    {
-        Reports.Add(report);
     }
 
     public IEnumerator<ProcessorReport> GetEnumerator() => Reports.GetEnumerator();

@@ -300,17 +300,13 @@ public class MacroManager : ServiceBase
 
             if (instance.Reports is not null && e.Result.Report is ProcessorReport report)
             {
-                instance.Reports.Add(report);
-                if (instance.IsPersistent)
+                try
                 {
-                    try
-                    {
-                        instance.Reports.Save();
-                    }
-                    catch (Exception exception)
-                    {
-                        Logger.Warn($"Failed to save macro report: {exception.Message}");
-                    }
+                    instance.Reports.Add(report, instance.IsPersistent);
+                }
+                catch (Exception exception)
+                {
+                    Logger.Warn(exception.Message);
                 }
             }
         }
