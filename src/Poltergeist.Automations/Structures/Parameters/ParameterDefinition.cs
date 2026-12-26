@@ -62,4 +62,9 @@ public class ParameterDefinition<T> : ParameterDefinitionBase, IParameterDefinit
 
         return value.ToString() ?? "";
     }
+
+    public KeyValuePair<string, object?> WithValue(T? value)
+    {
+        return new KeyValuePair<string, object?>(Key, value);
+    }
 }

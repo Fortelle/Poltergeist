@@ -2,13 +2,12 @@
 using Poltergeist.Automations.Processors;
 using Poltergeist.Automations.Services;
 using Poltergeist.Automations.Structures.Parameters;
-using Poltergeist.Automations.Utilities;
 
 namespace Poltergeist.Automations.Macros.Loops;
 
 public class LoopService : MacroService, IWorkflowExecutor
 {
-    public static readonly EntryDefinition<int> ReportIterationDefinition = new("loop_iterations");
+    public static readonly EntryDefinition<int> CompletedIterationsDefinition = new("completed_iterations");
     public static readonly EntryDefinition<bool> StopAfterCurrentDefinition = new("stop_after_current");
     
     private readonly HookService HookService;
@@ -23,7 +22,7 @@ public class LoopService : MacroService, IWorkflowExecutor
     private EndCallback? EndAsync;
     private FinalizeCallback? Finalize;
 
-    private int TotalIterations;
+    private int CompletedIterations;
 
     public LoopService(
         MacroProcessor processor,
@@ -225,8 +224,8 @@ public class LoopService : MacroService, IWorkflowExecutor
             }
         }
 
-        TotalIterations++;
-
+        CompletedIterations++;
+        Processor.SessionStorage.AddOrUpdate(CompletedIterationsDefinition, CompletedIterations);
 
         Processor.ThrowIfCancellationRequested();
 
@@ -248,7 +247,7 @@ public class LoopService : MacroService, IWorkflowExecutor
 
         if (IsMax())
         {
-            Logger.Trace($"The workflow will be stopped because the number of iterations has reached the specified count.", new { TotalIterations, MaxIterations });
+            Logger.Trace($"The workflow will be stopped because the number of iterations has reached the specified count.", new { CompletedIterations, MaxIterations });
             return false;
         }
         else if (IsTimeout(out var duration))
@@ -270,7 +269,7 @@ public class LoopService : MacroService, IWorkflowExecutor
             {
                 LoopPattern.Once => true,
                 LoopPattern.Multiple when MaxIterations <= 1 => true,
-                LoopPattern.Multiple when TotalIterations >= MaxIterations => true,
+                LoopPattern.Multiple when CompletedIterations >= MaxIterations => true,
                 LoopPattern.Multiple => false,
                 LoopPattern.Unlimited => false,
                 _ => throw new NotSupportedException(),
@@ -382,8 +381,7 @@ public class LoopService : MacroService, IWorkflowExecutor
         }
 
 
-        Processor.Report.Add(ProcessorResult.CommentDefinition, LocalizationUtil.Localize("Loops_Comment", TotalIterations));
-        Processor.Report.Add(ReportIterationDefinition, TotalIterations);
+        Processor.Report.Add(CompletedIterationsDefinition, CompletedIterations);
 
 
         Logger.Trace("Finished running the cleanup procedure.");

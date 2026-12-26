@@ -15,7 +15,7 @@ public class LoopMacroTests
 
         var result = processor.Execute();
         Assert.IsTrue(result.IsSuccess);
-        Assert.AreEqual(1, result.Report[LoopService.ReportIterationDefinition.Key]);
+        Assert.AreEqual(1, result.Report[LoopService.CompletedIterationsDefinition.Key]);
     }
 
     [TestMethod]

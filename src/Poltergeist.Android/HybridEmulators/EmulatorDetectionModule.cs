@@ -12,8 +12,6 @@ namespace Poltergeist.Android.HybridEmulators;
 
 public class EmulatorDetectionModule : MacroModule
 {
-    private const string ConfigKey = "autodetect_emulator";
-
     private static readonly Dictionary<string, Func<IMacroProcessorShared, bool>> EmulatorDetections = new()
     {
         { "Android Studio", DetectAndroidStudio },
@@ -23,27 +21,29 @@ public class EmulatorDetectionModule : MacroModule
         { "Nox", DetectNox },
     };
 
-    public override void OnMacroInitialized(IMacroInformation macro)
-    {
-        base.OnMacroInitialized(macro);
-
-        macro.OptionDefinitions.Add(new ChoiceOption<string>(ConfigKey,
+    private static readonly ChoiceOption<string> ConfigOption = new ("autodetect_emulator",
         [
             "Custom",
             "Any",
             .. EmulatorDetections.Keys,
         ])
-        {
-            DisplayLabel = "Emulator",
-            Category = "ADB",
-            IsGlobal = true,
-        });
+    {
+        DisplayLabel = "Emulator",
+        Category = "ADB",
+        IsGlobal = true,
+    };
+
+    public override void OnMacroInitialized(IMacroInformation macro)
+    {
+        base.OnMacroInitialized(macro);
+
+        macro.OptionDefinitions.Add(ConfigOption);
     }
 
     [MacroHook]
     public static void OnProcessorStartup(IMacroProcessorShared processor, ProcessorStartupHook hook)
     {
-        var emulator = processor.Options.GetValueOrDefault<string>(ConfigKey);
+        var emulator = processor.Options.GetValueOrDefault(ConfigOption);
         if (string.IsNullOrEmpty(emulator) || emulator == "Custom")
         {
         }
