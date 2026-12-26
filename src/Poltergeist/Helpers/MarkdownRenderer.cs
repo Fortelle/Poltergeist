@@ -47,6 +47,7 @@ public static partial class MarkdownRenderer
         var textBlock = new TextBlock()
         {
             LineHeight = 20,
+            TextWrapping = TextWrapping.Wrap,
         };
         RenderText(textBlock, text);
 

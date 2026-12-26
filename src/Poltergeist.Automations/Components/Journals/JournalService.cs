@@ -93,7 +93,7 @@ public class JournalService : MacroService
             return;
         }
 
-        var path = Path.Combine(privateFolder, "Journals", $"{time:yyyy-dd-MM HH-mm-ss}.md");
+        var path = Path.Combine(privateFolder, "Journals", $"{time:yyyy-MM-dd HH-mm-ss}.md");
         Save(path);
     }
 

@@ -66,7 +66,7 @@ public class LoopService : MacroService, IWorkflowExecutor
             iterationIndex++;
         }
 
-        return await InternalTEnd(iterationIndex);
+        return await InternalEnd(iterationIndex + 1);
     }
 
     private void Setup()
@@ -337,7 +337,7 @@ public class LoopService : MacroService, IWorkflowExecutor
         return shouldContinue;
     }
 
-    private async Task<bool> InternalTEnd(int totalIterations)
+    private async Task<bool> InternalEnd(int totalIterations)
     {
         Logger.Trace("Started running the loop-end procedure.");
 
