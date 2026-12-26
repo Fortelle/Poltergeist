@@ -183,7 +183,10 @@ public class MacroInstance
         {
             foreach (var keyValuePair in Template.OptionPresets)
             {
-                Options.Set(keyValuePair.Key, keyValuePair.Value);
+                if (Options.ContainsDefinition(keyValuePair.Key))
+                {
+                    Options.Set(keyValuePair.Key, keyValuePair.Value);
+                }
             }
         }
         if (!string.IsNullOrEmpty(PrivateFolder))

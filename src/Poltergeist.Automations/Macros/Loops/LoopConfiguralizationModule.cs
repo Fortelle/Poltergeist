@@ -1,4 +1,5 @@
-﻿using Poltergeist.Automations.Components.Hooks;
+﻿using System.Reflection;
+using Poltergeist.Automations.Components.Hooks;
 using Poltergeist.Automations.Modules;
 using Poltergeist.Automations.Processors;
 using Poltergeist.Automations.Structures;
@@ -13,6 +14,11 @@ public class LoopConfiguralizationModule : MacroModule
     public static readonly EntryDefinition<int> CountDefinition = new("loop-count");
     public static readonly EntryDefinition<TimeOnly> DurationDefinition = new("loop-duration");
     public static readonly EntryDefinition<int> TotalIterationDefinition = new("loop_total_iterations");
+
+    public override bool CanInstall(IMacroInformation macro)
+    {
+        return macro.GetType().GetCustomAttribute<DisableLoopConfiguralizationAttribute>() is null;
+    }
 
     public override void OnMacroInitialized(IMacroInformation macro)
     {

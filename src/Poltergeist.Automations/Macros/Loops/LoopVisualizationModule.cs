@@ -15,13 +15,7 @@ public class LoopVisualizationModule : MacroModule
     [MacroHook]
     public static void OnProcessorStartup(IMacroProcessorShared processor, ProcessorStartupHook hook)
     {
-        if (!processor.SessionStorage.ContainsKey(TitleDefinition))
-        {
-            var title = LocalizationUtil.Localize("Loops_Instrument_Title");
-            processor.SessionStorage.Add(TitleDefinition, title);
-        }
-
-        var instrumentType = processor.SessionStorage.GetValueOrDefault(ViewDefinition, LoopInstrumentView.List);
+        var instrumentType = processor.Environments.GetValueOrDefault(ViewDefinition, LoopInstrumentView.List);
 
         switch (instrumentType)
         {
@@ -41,7 +35,7 @@ public class LoopVisualizationModule : MacroModule
     {
         var dashboardService = processor.GetService<DashboardService>();
         var hookService = processor.GetService<HookService>();
-        var title = processor.SessionStorage.Get(TitleDefinition);
+        var title = GetTitle(processor);
 
         var gridInstrument = dashboardService.Create<ProgressTileInstrument>(instrument =>
         {
@@ -99,7 +93,7 @@ public class LoopVisualizationModule : MacroModule
     {
         var dashboardService = processor.GetService<DashboardService>();
         var hookService = processor.GetService<HookService>();
-        var title = processor.SessionStorage.Get(TitleDefinition);
+        var title = GetTitle(processor);
         var maxCount = -1;
 
         var listInstrument = dashboardService.Create<ProgressListInstrument>(instrument =>
@@ -168,7 +162,7 @@ public class LoopVisualizationModule : MacroModule
     {
         var dashboardService = processor.GetService<DashboardService>();
         var hookService = processor.GetService<HookService>();
-        var title = processor.SessionStorage.Get(TitleDefinition);
+        var title = GetTitle(processor);
 
         var listInstrument = dashboardService.Create<ProgressListInstrument>(instrument =>
         {
@@ -230,5 +224,15 @@ public class LoopVisualizationModule : MacroModule
         var hook = new GetInitialInfoHook();
         hookService.Raise(hook);
         return hook.Info;
+    }
+
+    private static string GetTitle(IMacroProcessorShared processor)
+    {
+        if (processor.Environments.TryGetValue(TitleDefinition, out var title))
+        {
+            return title;
+        }
+
+        return LocalizationUtil.Localize("Loops_Instrument_Title");
     }
 }
