@@ -281,6 +281,10 @@ public class MouseSendMessageService : MacroService
             default:
                 throw new NotImplementedException();
         }
+        if (options?.Offset is not null)
+        {
+            pointOnWorkspace = new Point(pointOnWorkspace.X + options.Offset.Value.X, pointOnWorkspace.Y + options.Offset.Value.Y);
+        }
         var pointOnClient = WindowLocatingService.WorkspacePointToClient(pointOnWorkspace);
         return new WCPoint(pointOnWorkspace, pointOnClient);
     }

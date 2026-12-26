@@ -26,36 +26,50 @@ public class ScreenInputWrapper : MacroService, IHybridInputService
         AdbDefaultOptions = options.Value;
     }
 
-    public Point Tap(PositionToken position)
+    public Point Tap(PositionToken position, HybridInputOptions? options = null)
     {
-        var pointOnWorkspace = MouseSendInputService.MoveTo(position);
-        MouseSendInputService.Click(MouseButtons.Left);
+        var pointOnWorkspace = MouseSendInputService.MoveTo(position, options: ToMouseInputOptions(options));
+        MouseSendInputService.Click(MouseButtons.Left, options: ToMouseInputOptions(options));
         return pointOnWorkspace;
     }
 
-    public Point LongTap(PositionToken position)
+    public Point LongTap(PositionToken position, HybridInputOptions? options = null)
     {
-        var pointOnWorkspace = MouseSendInputService.MoveTo(position);
+        var pointOnWorkspace = MouseSendInputService.MoveTo(position, options: ToMouseInputOptions(options));
         var duration = AdbDefaultOptions?.LongPressTime ?? TimeSpanRange.FromMilliseconds(3000, 3000);
         TimerService.Delay(new RangeDelay(duration));
-        MouseSendInputService.Click(MouseButtons.Left);
+        MouseSendInputService.Click(MouseButtons.Left, options: ToMouseInputOptions(options));
         return pointOnWorkspace;
     }
 
-    public Point Swipe(PositionToken beginPosition, PositionToken endPosition)
+    public Point Swipe(PositionToken beginPosition, PositionToken endPosition, HybridInputOptions? options = null)
     {
-        var beginPointOnWorkspace = MouseSendInputService.MoveTo(beginPosition);
+        var beginPointOnWorkspace = MouseSendInputService.MoveTo(beginPosition, options: ToMouseInputOptions(options));
         MouseSendInputService.Down(MouseButtons.Left);
         var endPointOnWorkspace = MouseSendInputService.Move(new PrecisePoint(beginPointOnWorkspace), endPosition, new MouseInputOptions()
         {
             Motion = AdbDefaultOptions.MovingMotion ?? MouseMoveMotion.Linear,
+            Offset = options?.Offset,
         });
-        MouseSendInputService.Up(MouseButtons.Left);
+        MouseSendInputService.Up(MouseButtons.Left, options: ToMouseInputOptions(options));
         return endPointOnWorkspace;
     }
 
-    public Point GetTargetPoint(PositionToken position)
+    public Point GetTargetPoint(PositionToken position, HybridInputOptions? options = null)
     {
-        return MouseSendInputService.GetTargetPoint(position).ToWorkspace;
+        return MouseSendInputService.GetTargetPoint(position, options: ToMouseInputOptions(options)).ToWorkspace;
+    }
+
+    private static MouseInputOptions? ToMouseInputOptions(HybridInputOptions? options)
+    {
+        if (options is null)
+        {
+            return null;
+        }
+
+        return new MouseInputOptions()
+        {
+            Offset = options?.Offset
+        };
     }
 }

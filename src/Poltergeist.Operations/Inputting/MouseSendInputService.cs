@@ -261,6 +261,10 @@ public class MouseSendInputService : MacroService
             default:
                 throw new NotImplementedException();
         }
+        if (options?.Offset is not null && position is not LastPoint)
+        {
+            pointOnWorkspace = new Point(pointOnWorkspace.X + options.Offset.Value.X, pointOnWorkspace.Y + options.Offset.Value.Y);
+        }
         var pointOnClient = ScreenLocatingService.WorkspacePointToClient(pointOnWorkspace);
         var pointOnScreen = ScreenLocatingService.ClientPointToScreen(pointOnClient);
         return new WCSPoint(pointOnWorkspace, pointOnClient, pointOnScreen);

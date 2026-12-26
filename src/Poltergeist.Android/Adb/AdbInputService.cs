@@ -220,6 +220,10 @@ public class AdbInputService : MacroService
             default:
                 throw new NotImplementedException();
         }
+        if (options?.Offset is not null)
+        {
+            pointOnWorkspace = new Point(pointOnWorkspace.X + options.Offset.Value.X, pointOnWorkspace.Y + options.Offset.Value.Y);
+        }
         var pointOnClient = AdbLocatingService.WorkspacePointToClient(pointOnWorkspace);
         return new WCPoint(pointOnWorkspace, pointOnClient);
     }

@@ -1,4 +1,5 @@
-﻿using Poltergeist.Automations.Utilities.Maths;
+﻿using System.Drawing;
+using Poltergeist.Automations.Utilities.Maths;
 using Poltergeist.Operations.Timers;
 
 namespace Poltergeist.Operations.Inputting;
@@ -20,4 +21,6 @@ public class MouseInputOptions : InputOptions
 
     public TimeSpanRange? VerticalWheelInterval { get; set; }
     public TimeSpanRange? HorizontalWheelInterval { get; set; }
+
+    public Point? Offset { get; set; }
 }

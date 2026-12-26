@@ -127,6 +127,10 @@ public abstract partial class CapturingProvider : MacroService
         var requiresFullSnapshot = options?.RequiresFullSnapshot ?? false;
         var ignoresSnapshot = options?.IgnoresSnapshot ?? false;
         var keepsClientScale = options?.KeepsClientScale ?? false;
+        if (options?.Offset is not null)
+        {
+            rectangleOnWorkspace = new Rectangle(rectangleOnWorkspace.X + options.Offset.Value.X, rectangleOnWorkspace.Y + options.Offset.Value.Y, rectangleOnWorkspace.Width, rectangleOnWorkspace.Height);
+        }
 
         Bitmap imageOutput;
 
@@ -230,6 +234,10 @@ public abstract partial class CapturingProvider : MacroService
         var requiresFullSnapshot = options?.RequiresFullSnapshot ?? false;
         var ignoresSnapshot = options?.IgnoresSnapshot ?? false;
         var keepsClientScale = options?.KeepsClientScale ?? false;
+        if (options?.Offset is not null)
+        {
+            rectanglesOnWorkspace = rectanglesOnWorkspace.Select(rect => new Rectangle(rect.X + options.Offset.Value.X, rect.Y + options.Offset.Value.Y, rect.Width, rect.Height)).ToArray();
+        }
 
         Bitmap[] imagesOutput;
 

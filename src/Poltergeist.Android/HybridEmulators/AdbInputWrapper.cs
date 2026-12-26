@@ -15,23 +15,36 @@ public class AdbInputWrapper : MacroService, IHybridInputService
         AdbInputService = adbInputService;
     }
 
-    public Point Tap(PositionToken position)
+    public Point Tap(PositionToken position, HybridInputOptions? options = null)
     {
-        return AdbInputService.Tap(position);
+        return AdbInputService.Tap(position, options: ToAdbInputOptions(options));
     }
 
-    public Point LongTap(PositionToken position)
+    public Point LongTap(PositionToken position, HybridInputOptions? options = null)
     {
-        return AdbInputService.LongTap(position);
+        return AdbInputService.LongTap(position, options: ToAdbInputOptions(options));
     }
 
-    public Point Swipe(PositionToken beginPosition, PositionToken endPosition)
+    public Point Swipe(PositionToken beginPosition, PositionToken endPosition, HybridInputOptions? options = null)
     {
-        return AdbInputService.Swipe(beginPosition, endPosition);
+        return AdbInputService.Swipe(beginPosition, endPosition, options: ToAdbInputOptions(options));
     }
 
-    public Point GetTargetPoint(PositionToken position)
+    public Point GetTargetPoint(PositionToken position, HybridInputOptions? options = null)
     {
-        return AdbInputService.GetTargetPoint(position).ToWorkspace;
+        return AdbInputService.GetTargetPoint(position, options: ToAdbInputOptions(options)).ToWorkspace;
+    }
+
+    private static AdbInputOptions? ToAdbInputOptions(HybridInputOptions? options)
+    {
+        if (options is null)
+        {
+            return null;
+        }
+
+        return new AdbInputOptions()
+        {
+            Offset = options?.Offset
+        };
     }
 }
